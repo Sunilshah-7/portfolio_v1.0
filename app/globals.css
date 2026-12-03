@@ -917,3 +917,140 @@ footer {
     padding-inline: 1rem;
   }
 }
+
+/* Sunset scroll: a fixed scene behind the whole page that turns from day to night as you scroll */
+.sunset {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #070b24;
+}
+
+.sunset-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sunset-sun {
+  transform: translateY(calc(var(--sunset-sun, 0) * 400px));
+}
+
+.sunset-reflection {
+  opacity: calc(var(--sunset-glow, 1) * (.35 + var(--sunset-p, 0) * .9));
+}
+
+.sunset-reflection rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunset-shimmer 3.2s ease-in-out infinite alternate;
+}
+
+.sunset-stars { opacity: var(--sunset-night, 0); }
+.sunset-stars circle {
+  fill: #fff;
+  animation: sunset-twinkle 3.5s ease-in-out infinite alternate;
+}
+
+.sunset-moon {
+  opacity: var(--sunset-night, 0);
+  transform: translateY(calc((1 - var(--sunset-night, 0)) * 90px));
+}
+
+.sunset-moonlight { opacity: calc(var(--sunset-night, 0) * .5); }
+
+.sunset-windows rect {
+  fill: #ffd27a;
+  opacity: var(--sunset-lights, 0);
+  filter: drop-shadow(0 0 4px #ffb85c);
+}
+
+.sunset-boat {
+  transform: translate(calc(560px + var(--sunset-p, 0) * 300px), 700px);
+}
+
+@keyframes sunset-shimmer {
+  from { transform: scaleX(.82); }
+  to { transform: scaleX(1.12); }
+}
+
+@keyframes sunset-twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+/* Page content sits over the sky: tinted glass panels that follow the time of day */
+html:has(.sunset) body { background: #070b24; }
+
+.portfolio:has(.sunset) {
+  --panel: rgba(250, 250, 250, .66);
+  --header-bg: rgba(250, 250, 250, .62);
+  --on-accent: #fff;
+  background: transparent;
+  transition: color 450ms ease;
+}
+
+html[data-sky="dark"] .portfolio {
+  --bg: #0e1028;
+  --bg2: rgba(255, 255, 255, .08);
+  --text: #f4f1ec;
+  --muted: #bdb9cc;
+  --border: rgba(255, 255, 255, .16);
+  --accent: #f4f1ec;
+  --accent-soft: #cfcbdc;
+  --panel: rgba(10, 12, 34, .58);
+  --header-bg: rgba(10, 12, 34, .55);
+  --on-accent: #0c0c0c;
+}
+
+.portfolio:has(.sunset) > :not(.sunset) {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio:has(.sunset) .portfolio-header { position: fixed; z-index: 10; }
+.portfolio:has(.sunset) .portfolio-progress { position: fixed; z-index: 5; }
+
+.portfolio:has(.sunset) :is(.portfolio-header, .portfolio-practice, .technology-marquee, #projects, #articles, .research-gallery) {
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  transition: background-color 450ms ease, border-color 450ms ease;
+}
+
+.portfolio:has(.sunset) .portfolio-header { background: var(--header-bg); }
+
+.portfolio:has(.sunset) :is(.portfolio-practice, .technology-marquee, #projects, #articles) {
+  background: var(--panel);
+}
+
+.portfolio:has(.sunset) .research-gallery { background: rgba(14, 14, 20, .72); }
+
+.portfolio:has(.sunset) :is(.portfolio-hero, #contact, .portfolio-footer) {
+  background: transparent;
+}
+
+.portfolio:has(.sunset) #contact::before { display: none; }
+.portfolio:has(.sunset) .c-input { background: var(--panel); backdrop-filter: blur(12px); }
+.portfolio:has(.sunset) .c-btn { color: var(--on-accent); }
+.portfolio:has(.sunset) .wordmark-pixel { background: var(--text); transition: background-color 450ms ease; }
+.portfolio:has(.sunset) .portfolio-menu-button { background: var(--panel); }
+.portfolio:has(.sunset) .portfolio-progress div { background: var(--border); }
+.portfolio:has(.sunset) .portfolio-progress div::before { background: var(--text); }
+
+/* The day starts bright, so give the hero's large type a soft wash where it meets the skyline. */
+.portfolio:has(.sunset) .portfolio-hero {
+  background: linear-gradient(to bottom, transparent 55%, rgba(250, 250, 250, .38));
+}
+
+.portfolio:has(.sunset) .portfolio-footer {
+  padding-block: 2rem;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunset-reflection rect,
+  .sunset-stars circle { animation: none; }
+}
