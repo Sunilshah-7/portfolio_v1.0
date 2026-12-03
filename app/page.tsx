@@ -7,10 +7,12 @@ import { SOCIAL_LINKS } from "@/app/portfolio-data";
 import PixelWordmark from "@/components/pixelWordmark";
 import PortfolioHeader from "@/components/portfolioHeader";
 import RevealOnScroll from "@/components/revealOnScroll";
+import SunsetScroll from "@/components/sunsetScroll";
 
 export default function Home() {
   return (
     <div className="portfolio">
+      <SunsetScroll />
       <RevealOnScroll />
       <PortfolioHeader />
       <main>
